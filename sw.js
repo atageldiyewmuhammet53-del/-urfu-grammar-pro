@@ -1,4 +1,4 @@
-const CACHE='urfu-grammar-v3';
+const CACHE='urfu-grammar-v4';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg','./mobile.js','./curriculum.js','./meanings.js','./laboratory.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('urfu-grammar-')&&k!==CACHE||k==='grammar-v1').map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
